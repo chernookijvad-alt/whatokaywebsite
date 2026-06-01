@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Owners | Roblox</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #050609;
+            --panel-bg: rgba(20, 22, 33, 0.7);
+            --accent-cyan: #00f0ff;
+            --accent-purple: #9d4edd;
+            --text-main: #ffffff;
+            --text-sub: #8fa0b5;
+            --error-red: #ff4d4d;
+            --warning-orange: #ffb703;
+            --success-green: #52b788;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(157, 78, 221, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 240, 255, 0.1) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 10%;
+            background: rgba(5, 6, 9, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: #788599;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            letter-spacing: 0.3px;
+            transition: color 0.25s ease, text-shadow 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-nav-login {
+            background: transparent;
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-nav-login:hover {
+            background: rgba(0, 240, 255, 0.1);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        /* --- USER PROFILE NAVBAR ELEMENT --- */
+        .user-profile-container {
+            display: none; 
+            position: relative;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 4px 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .user-profile-container:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(157, 78, 221, 0.3);
+        }
+
+        .user-avatar-wrapper {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #1a1d2e;
+            border: 2px solid var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .user-avatar-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-info-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-username {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .profile-status {
+            font-size: 0.7rem;
+            color: var(--success-green);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .profile-status::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: var(--success-green);
+            border-radius: 50%;
+        }
+
+        .profile-dropdown-arrow {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            margin-left: 4px;
+            transition: transform 0.2s;
+        }
+
+        .profile-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            background: #0d0f17;
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            border-radius: 8px;
+            width: 180px;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1100;
+        }
+
+        .profile-dropdown-menu.active {
+            display: flex;
+        }
+
+        .dropdown-item {
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            background: transparent;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(157, 78, 221, 0.1);
+            color: var(--text-main);
+        }
+
+        .dropdown-item.logout-btn {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #ff4d4d;
+        }
+
+        .dropdown-item.logout-btn:hover {
+            background: rgba(255, 77, 77, 0.1);
+            color: #ff4d4d;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff 30%, var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-sub);
+            max-width: 600px;
+            margin-bottom: 40px;
+            animation: fadeIn 2s ease;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--accent-purple), #7b2cbf);
+            color: white;
+            box-shadow: 0 4px 20px rgba(157, 78, 221, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(157, 78, 221, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 240, 255, 0.1);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            transform: translateY(-3px);
+        }
+
+        /* --- AUTH AND SETTINGS MODAL OVERLAYS --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 4, 6, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: #0d0f17;
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            box-shadow: 0 0 40px rgba(157, 78, 221, 0.15);
+            width: 100%;
+            max-width: 440px;
+            padding: 40px 30px;
+            border-radius: 16px;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-modal:hover {
+            color: var(--text-main);
+        }
+
+        .modal-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .modal-tab {
+            flex: 1;
+            padding-bottom: 12px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-tab.active {
+            color: var(--accent-cyan);
+            border-bottom: 2px solid var(--accent-cyan);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+        }
+
+        .auth-error-banner {
+            display: none;
+            background: rgba(255, 77, 77, 0.1);
+            border: 1px solid rgba(255, 77, 77, 0.3);
+            color: var(--error-red);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .auth-error-banner.active {
+            display: flex;
+        }
+
+        .auth-form {
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .auth-form.active {
+            display: flex;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .username-tip {
+            font-size: 0.75rem;
+            color: #ffb703;
+            font-weight: 400;
+            margin-top: -4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .input-field {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .input-field:focus {
+            border-color: var(--accent-purple);
+            background: rgba(157, 78, 221, 0.03);
+            box-shadow: 0 0 10px rgba(157, 78, 221, 0.1);
+        }
+
+        .secure-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .secure-input-wrapper .input-field {
+            padding-right: 45px;
+        }
+
+        .toggle-privacy-btn {
+            position: absolute;
+            right: 14px;
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            z-index: 5;
+        }
+
+        .toggle-privacy-btn:hover {
+            color: var(--accent-cyan);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-sub);
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .form-link {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            transition: text-shadow 0.2s;
+        }
+
+        .form-link:hover {
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: 10px;
+            justify-content: center;
+        }
+
+        /* --- SETTINGS PANEL (ANTI-HACK / 2FA MECHANISMS) --- */
+        .settings-heading {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .settings-subtext {
+            color: var(--text-sub);
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 12px;
+        }
+
+        .security-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .security-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding-right: 15px;
+        }
+
+        .security-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .security-title i {
+            color: var(--accent-cyan);
+        }
+
+        .security-desc {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            line-height: 1.4;
+        }
+
+        /* IOS Style Switch Toggle Container */
+        .switch-container {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .switch-container input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .switch-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #242736;
+            transition: .3s;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .switch-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        input:checked + .switch-slider {
+            background-color: var(--success-green);
+        }
+
+        input:checked + .switch-slider:before {
+            transform: translateX(22px);
+        }
+
+        /* Status badge indication styling */
+        .status-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-top: 5px;
+            width: fit-content;
+        }
+        
+        .badge-disabled {
+            background: rgba(255, 77, 77, 0.1);
+            color: var(--error-red);
+        }
+
+        .badge-enabled {
+            background: rgba(82, 183, 136, 0.1);
+            color: var(--success-green);
+        }
+
+        /* --- GAME FEATURES SECTION --- */
+        .section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-cyan);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--panel-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 10px 30px rgba(157, 78, 221, 0.2);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--accent-cyan);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* --- COMMUNITY LINKS SECTION --- */
+        .links-section {
+            background: rgba(15, 17, 26, 0.6);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .links-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .social-box {
+            background: #11131e;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .social-box.roblox:hover {
+            border-color: #e50000;
+            box-shadow: 0 0 20px rgba(229, 0, 0, 0.2);
+            color: #e50000;
+        }
+
+        .social-box.discord:hover {
+            border-color: #5865F2;
+            box-shadow: 0 0 20px rgba(88, 101, 242, 0.2);
+            color: #5865F2;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .dev-credits {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--accent-cyan);
+        }
+
+        .dev-credits a {
+            color: var(--accent-purple);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .dev-credits a:hover {
+            color: var(--accent-cyan);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-container { gap: 15px; }
+            .nav-links { display: none; }
+            .btn-container { flex-direction: column; width: 100%; max-width: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">SERVER OWNERS</div>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#links">Community</a></li>
+            </ul>
+            
+            <button class="btn-nav-login" id="openAuthBtn">Sign In</button>
+
+            <div class="user-profile-container" id="userProfileWidget">
+                <div class="user-avatar-wrapper">
+                    <img id="profileAvatarImg" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239d4edd'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5-4-8-4z'/></svg>" alt="Avatar">
+                </div>
+                <div class="user-info-text">
+                    <span class="profile-username" id="displayUsername">Player</span>
+                    <span class="profile-status">Verified</span>
+                </div>
+                <i class="fa-solid fa-chevron-down profile-dropdown-arrow" id="dropdownArrow"></i>
+
+                <div class="profile-dropdown-menu" id="profileDropdown">
+                    <button class="dropdown-item" onclick="alert('Navigating to your UI Framework projects...')"><i class="fa-solid fa-code"></i> My Projects</button>
+                    <button class="dropdown-item" id="openSettingsBtn"><i class="fa-solid fa-gear"></i> Settings</button>
+                    <button class="dropdown-item logout-btn" id="logoutSessionBtn"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>Server Owners</h1>
+        <p>Run your world. Build your custom UI, filter your chat, manage your player ranks, and host the ultimate custom server hangout experience.</p>
+        
+        <div class="btn-container">
+            <a href="https://www.roblox.com/games/122621222528210/Server-Owner" target="_blank" class="btn btn-primary">
+                <i class="fa-solid fa-play"></i> Play Game
+            </a>
+            <button class="btn btn-secondary" id="heroRegisterBtn">Create Free Account</button>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-card">
+            <button class="close-modal" id="closeAuthBtn"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="modal-tabs">
+                <button class="modal-tab active" id="tabLogin" onclick="switchTab('login')">Login</button>
+                <button class="modal-tab" id="tabRegister" onclick="switchTab('register')">Sign Up</button>
+            </div>
+
+            <div class="auth-error-banner" id="authErrorBanner">
+                <i class="fa-solid fa-circle-exclaim"></i>
+                <span id="authErrorText">Error message goes here</span>
+            </div>
+
+            <form id="loginForm" class="auth-form active">
+                <div class="input-group">
+                    <label for="loginUser">USERNAME / EMAIL</label>
+                    <div class="secure-input-wrapper">
+                        <input type="text" id="loginUser" class="input-field" placeholder="Enter username or email" required autocomplete="off">
+                        <button type="button" class="toggle-privacy-btn" id="toggleLoginPrivacy" title="Toggle Privacy Mode">
+                            <i class="fa-solid fa-eye-slash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="loginPass">PASSWORD</label>
+                    <input type="password" id="loginPass" class="input-field" placeholder="••••••••" required>
+                </div>
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" class="form-link">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-submit">Sign In</button>
+            </form>
+
+            <form id="registerForm" class="auth-form">
+                <div class="input-group">
+                    <label for="regUser">ROBLOX USERNAME</label>
+                    <span class="username-tip"><i class="fa-solid fa-shield-halved"></i> Don't use your real name!</span>
+                    <input type="text" id="regUser" class="input-field" placeholder="Your Roblox Account" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="regEmail">EMAIL ADDRESS</label>
+                    <div class="secure-input-wrapper">
+                        <input type="text" id="regEmail" class="input-field" placeholder="name@example.com" required autocomplete="off">
+                        <button type="button" class="toggle-privacy-btn" id="toggleRegPrivacy" title="Toggle Privacy Mode">
+                            <i class="fa-solid fa-eye-slash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="regPass">PASSWORD</label>
+                    <input type="password" id="regPass" class="input-field" placeholder="Create strong password" required>
+                </div>
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" required> I agree to the Terms of Service
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-submit">Create Free Account</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-card">
+            <button class="close-modal" id="closeSettingsBtn"><i class="fa-solid fa-xmark"></i></button>
+            
+            <h2 class="settings-heading"><i class="fa-solid fa-user-gear"></i> Account Security</h2>
+            <p class="settings-subtext">Manage settings to protect your assets from unauthorized access attempts.</p>
+
+            <div class="security-row">
+                <div class="security-info">
+                    <span class="security-title"><i class="fa-solid fa-envelope-shield"></i> 2-Step Verification</span>
+                    <span class="security-desc">Require an auxiliary dynamic login pass sent via email to block fake token extraction loops.</span>
+                    <span class="status-badge badge-disabled" id="verificationBadge">Inactive</span>
+                </div>
+                <label class="switch-container">
+                    <input type="checkbox" id="twoStepToggle">
+                    <span class="switch-slider"></span>
+                </label>
+            </div>
+
+            <div class="security-row">
+                <div class="security-info">
+                    <span class="security-title"><i class="fa-solid fa-user-lock"></i> Session Pin Lockout</span>
+                    <span class="security-desc">Instantly disconnect sessions if access attempts originate from unknown cross-region hardware signatures.</span>
+                </div>
+                <label class="switch-container">
+                    <input type="checkbox" checked disabled>
+                    <span class="switch-slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" id="features">
+        <h2 class="section-title">Game Core Features</h2>
+        <div class="features-grid">
+            <div class="card">
+                <i class="fa-solid fa-sliders"></i>
+                <h3>Advanced Admin Panel</h3>
+                <p>Gain absolute authority with integrated backend custom ranking scripts. Manage players seamlessly with high-tier admin tools.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h3>Stunning UI Themes</h3>
+                <p>Immerse your players with sleek interfaces featuring icy dynamic gradients, responsive blurring, and high-performance layouts.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Smart Chat Filtering</h3>
+                <p>Keep your community safe and organized with tailored chat module extensions designed for custom server hierarchies.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section links-section" id="links">
+        <h2 class="section-title">Join Our Community</h2>
+        <div class="links-container">
+            <a href="https://www.roblox.com/games/122621222528210/Server-Owner" target="_blank" class="social-box roblox">
+                <i class="fa-solid fa-gamepad"></i> Roblox Experience
+            </a>
+            <a href="https://discord.com/channels/1509320294236426470/1509323220921090128" target="_blank" class="social-box discord">
+                <i class="fa-brands fa-discord"></i> Discord Server
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Server Owners. Not affiliated with Roblox Corporation.</p>
+        <p class="dev-credits">Developed by <a href="https://www.roblox.com/users/3592183204/profile" target="_blank">whatokay</a></p>
+    </footer>
+
+    <script>
+        const authModal = document.getElementById('authModal');
+        const settingsModal = document.getElementById('settingsModal');
+        
+        const openAuthBtn = document.getElementById('openAuthBtn');
+        const heroRegisterBtn = document.getElementById('heroRegisterBtn');
+        const openSettingsBtn = document.getElementById('openSettingsBtn');
+        
+        const closeAuthBtn = document.getElementById('closeAuthBtn');
+        const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+        
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+
+        // Error Banner Elements
+        const errorBanner = document.getElementById('authErrorBanner');
+        const errorText = document.getElementById('authErrorText');
+
+        // Session Element References
+        const userProfileWidget = document.getElementById('userProfileWidget');
+        const displayUsername = document.getElementById('displayUsername');
+        const profileDropdown = document.getElementById('profileDropdown');
+        const logoutSessionBtn = document.getElementById('logoutSessionBtn');
+        const dropdownArrow = document.getElementById('dropdownArrow');
+
+        // 2FA Security Switch References
+        const twoStepToggle = document.getElementById('twoStepToggle');
+        const verificationBadge = document.getElementById('verificationBadge');
+
+        // Simulated database setup
+        let simulatedDatabase = [
+            { username: "justwhatokay", password: "whatokay", email2FA: true }, // Set true by default to test 6-digit code sequence easily
+            { username: "chern", password: "whatokay", email2FA: false },
+            { username: "roblox_dev", password: "whatokay", email2FA: false }
+        ];
+
+        let currentUserSession = null;
+        let pendingAccountSession = null; 
+        let activeSimulatedCode = "";     
+        
+        const nameBlacklist = ["john", "alex", "vlad", "ivan", "sergey", "anna", "dmitry", "dima", "pavel", "maxim"];
+
+        function showError(message) {
+            errorText.textContent = message;
+            errorBanner.classList.add('active');
+        }
+
+        function clearError() {
+            errorBanner.classList.remove('active');
+        }
+
+        function applyUserLoginState(userObj) {
+            if (userObj) {
+                currentUserSession = userObj;
+                openAuthBtn.style.display = 'none';
+                let formattedName = userObj.username.split('@')[0];
+                if(formattedName.length > 14) {
+                    formattedName = formattedName.substring(0, 12) + "...";
+                }
+                displayUsername.textContent = formattedName;
+                userProfileWidget.style.display = 'flex';
+
+                // Synchronize toggle switch states with user data
+                twoStepToggle.checked = userObj.email2FA;
+                updateBadge(userObj.email2FA);
+            } else {
+                currentUserSession = null;
+                userProfileWidget.style.display = 'none';
+                profileDropdown.classList.remove('active');
+                dropdownArrow.style.transform = 'rotate(0deg)';
+                openAuthBtn.style.display = 'block';
+            }
+        }
+
+        function updateBadge(isEnabled) {
+            if (isEnabled) {
+                verificationBadge.textContent = "Enabled via Email";
+                verificationBadge.className = "status-badge badge-enabled";
+            } else {
+                verificationBadge.textContent = "Inactive";
+                verificationBadge.className = "status-badge badge-disabled";
+            }
+        }
+
+        // Handle security setting changes dynamically
+        twoStepToggle.addEventListener('change', () => {
+            if (currentUserSession) {
+                currentUserSession.email2FA = twoStepToggle.checked;
+                updateBadge(twoStepToggle.checked);
+                console.log(`Security updated for ${currentUserSession.username}: 2FA equals ${currentUserSession.email2FA}`);
+            }
+        });
+
+        // --- MASKING PROCESSOR LOGIC ---
+        function getMaskedValue(str) {
+            if (!str) return "";
+            if (str.includes('@')) {
+                const parts = str.split('@');
+                const name = parts[0];
+                const domain = parts[1] || "";
+                if (name.length <= 2) return "*".repeat(name.length) + (domain ? "@" + domain : "");
+                return name[0] + "*".repeat(name.length - 2) + name[name.length - 1] + (domain ? "@" + domain : "");
+            } else {
+                if (str.length <= 2) return "*".repeat(str.length);
+                return str[0] + "*".repeat(str.length - 2) + str[str.length - 1];
+            }
+        }
+
+        function setupSecureInput(inputId, toggleId) {
+            const inputEl = document.getElementById(inputId);
+            const toggleBtn = document.getElementById(toggleId);
+            if (!inputEl || !toggleBtn) return null;
+
+            const icon = toggleBtn.querySelector('i');
+            let storage = { trueValue: "", isMasked: true };
+
+            inputEl.addEventListener('input', () => {
+                const currentVal = inputEl.value;
+                if (!storage.isMasked) { storage.trueValue = currentVal; return; }
+                if (currentVal.length > storage.trueValue.length) {
+                    storage.trueValue += currentVal.substring(storage.trueValue.length);
+                } else {
+                    storage.trueValue = storage.trueValue.substring(0, currentVal.length);
+                }
+                inputEl.value = getMaskedValue(storage.trueValue);
+                clearError();
+            });
+
+            inputEl.addEventListener('focus', () => { if (storage.isMasked && storage.trueValue) inputEl.value = storage.trueValue; });
+            inputEl.addEventListener('blur', () => { if (storage.isMasked && storage.trueValue) inputEl.value = getMaskedValue(storage.trueValue); });
+
+            toggleBtn.addEventListener('click', () => {
+                storage.isMasked = !storage.isMasked;
+                if (storage.isMasked) {
+                    icon.className = "fa-solid fa-eye-slash";
+                    inputEl.value = getMaskedValue(storage.trueValue);
+                } else {
+                    icon.className = "fa-solid fa-eye";
+                    inputEl.value = storage.trueValue;
+                }
+                inputEl.focus();
+            });
+            return storage;
+        }
+
+        let loginPrivacy = setupSecureInput('loginUser', 'toggleLoginPrivacy');
+        let registerPrivacy = setupSecureInput('regEmail', 'toggleRegPrivacy');
+
+        // Clear errors typing on input fields
+        document.getElementById('regUser').addEventListener('input', clearError);
+        document.getElementById('regPass').addEventListener('input', clearError);
+        
+        // Use event delegation for password fields since login form can get replaced dynamically
+        document.addEventListener('input', (e) => {
+            if (e.target.id === 'loginPass' || e.target.id === 'twoFactorCodeField') {
+                clearError();
+            }
+        });
+
+        // Modal triggers
+        openAuthBtn.addEventListener('click', () => { authModal.classList.add('active'); switchTab('login'); });
+        heroRegisterBtn.addEventListener('click', () => { authModal.classList.add('active'); switchTab('register'); });
+        closeAuthBtn.addEventListener('click', () => { authModal.classList.remove('active'); restoreForms(); clearError(); });
+        
+        openSettingsBtn.addEventListener('click', () => { settingsModal.classList.add('active'); profileDropdown.classList.remove('active'); dropdownArrow.style.transform = 'rotate(0deg)'; });
+        closeSettingsBtn.addEventListener('click', () => { settingsModal.classList.remove('active'); });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === authModal) { authModal.classList.remove('active'); restoreForms(); clearError(); }
+            if (e.target === settingsModal) { settingsModal.classList.remove('active'); }
+        });
+
+        function switchTab(type) {
+            clearError();
+            restoreForms();
+            const tabLogin = document.getElementById('tabLogin');
+            const tabRegister = document.getElementById('tabRegister');
+            if (type === 'login') {
+                tabLogin.classList.add('active'); tabRegister.classList.remove('active');
+                loginForm.classList.add('active'); registerForm.classList.remove('active');
+            } else {
+                tabRegister.classList.add('active'); tabLogin.classList.remove('active');
+                registerForm.classList.add('active'); loginForm.classList.remove('active');
+            }
+        }
+
+        // Restores fields back if user closed out modal mid-way through 2-Step field input verification
+        function restoreForms() {
+            document.getElementById('tabLogin').style.display = 'block';
+            document.getElementById('tabRegister').style.display = 'block';
+            document.querySelector('.modal-tabs').style.borderBottom = '1px solid rgba(255, 255, 255, 0.08)';
+            
+            loginForm.innerHTML = `
+                <div class="input-group">
+                    <label for="loginUser">USERNAME / EMAIL</label>
+                    <div class="secure-input-wrapper">
+                        <input type="text" id="loginUser" class="input-field" placeholder="Enter username or email" required autocomplete="off">
+                        <button type="button" class="toggle-privacy-btn" id="toggleLoginPrivacy" title="Toggle Privacy Mode">
+                            <i class="fa-solid fa-eye-slash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="loginPass">PASSWORD</label>
+                    <input type="password" id="loginPass" class="input-field" placeholder="••••••••" required>
+                </div>
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" class="form-link">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-submit">Sign In</button>
+            `;
+            // Re-hook data tracking layers safely
+            loginPrivacy = setupSecureInput('loginUser', 'toggleLoginPrivacy');
+            pendingAccountSession = null;
+            activeSimulatedCode = "";
+        }
+
+        userProfileWidget.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isActive = profileDropdown.classList.toggle('active');
+            dropdownArrow.style.transform = isActive ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+
+        document.addEventListener('click', () => {
+            profileDropdown.classList.remove('active');
+            dropdownArrow.style.transform = 'rotate(0deg)';
+        });
+
+        logoutSessionBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            applyUserLoginState(null);
+        });
+
+        // --- SUBMIT COMPLIANCE HANDLING ---
+
+        // 1. LOGIN & 2FA VERIFICATION SUBMIT
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const verificationInput = document.getElementById('twoFactorCodeField');
+            
+            if (verificationInput) {
+                // Step 2: Handle the entered 6-digit verification code check
+                const enteredCode = verificationInput.value.trim();
+                if (enteredCode === activeSimulatedCode) {
+                    applyUserLoginState(pendingAccountSession);
+                    authModal.classList.remove('active');
+                    restoreForms();
+                    clearError();
+                } else {
+                    showError("Invalid 6-digit verification code sequence! Double check the simulation dialog alerts.");
+                }
+                return;
+            }
+
+            // Step 1: Standard Username/Password assessment logic
+            const rawUser = loginPrivacy.isMasked ? loginPrivacy.trueValue : document.getElementById('loginUser').value;
+            const enteredUser = rawUser.trim().toLowerCase();
+            const enteredPass = document.getElementById('loginPass').value;
+
+            if (!enteredUser || !enteredPass) return;
+
+            const matchedAccount = simulatedDatabase.find(account => account.username.toLowerCase() === enteredUser);
+            
+            if (!matchedAccount) {
+                showError("This account does not exist. Go to the Sign Up tab to register!");
+                return;
+            }
+
+            if (enteredPass !== matchedAccount.password) {
+                showError("Incorrect password! Please try again.");
+                return;
+            }
+
+            // --- TRIGGER 2-STEP EMAIL VERIFICATION IF TURNED ON ---
+            if (matchedAccount.email2FA) {
+                pendingAccountSession = matchedAccount;
+                
+                // Creates a random 6-digit verification number key sequence string
+                activeSimulatedCode = Math.floor(100000 + Math.random() * 900000).toString();
+                
+                // Temporarily hide upper navigation choices
+                document.getElementById('tabLogin').style.display = 'none';
+                document.getElementById('tabRegister').style.display = 'none';
+                document.querySelector('.modal-tabs').style.borderBottom = 'none';
+                clearError();
+
+                // Swap out content inputs internally for code submission verification structure layouts
+                loginForm.innerHTML = `
+                    <div style="text-align: center; margin-bottom: 10px;">
+                        <i class="fa-solid fa-envelope-open-text" style="font-size: 2.5rem; color: var(--accent-cyan); margin-bottom: 15px;"></i>
+                        <h3 style="color: white; margin-bottom: 5px;">Verify Your Identity</h3>
+                        <p style="color: var(--text-sub); font-size: 0.85rem; line-height: 1.4;">
+                            A secure 2-step verification code has been dispatched to your associated mail inbox. Enter the 6-digit key to clear security filters.
+                        </p>
+                    </div>
+                    <div class="input-group">
+                        <label for="twoFactorCodeField">6-DIGIT SECURITY CODE</label>
+                        <input type="text" id="twoFactorCodeField" class="input-field" placeholder="000000" maxlength="6" pattern="\\d{6}" required style="text-align: center; font-size: 1.4rem; letter-spacing: 6px; font-family: 'Orbitron', sans-serif;" autocomplete="off">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit">Verify & Login</button>
+                    <button type="button" class="btn btn-secondary btn-submit" onclick="restoreForms()" style="margin-top: 5px; font-size: 0.85rem; padding: 8px;">Cancel</button>
+                `;
+
+                // Simulates receiving a dynamic background authentication mail via Gmail alerts system
+                setTimeout(() => {
+                    alert(`[GMAIL SIMULATION]\nFrom: account-security@serverowners.xyz\nTo: ${matchedAccount.username}\n\nYour 6-digit account access token code is: ${activeSimulatedCode}`);
+                }, 400);
+                
+                return;
+            }
+
+            // Standard login path (if 2-Step verification was deactivated)
+            applyUserLoginState(matchedAccount);
+            authModal.classList.remove('active');
+            loginForm.reset();
+            if(loginPrivacy) loginPrivacy.trueValue = "";
+            clearError();
+        });
+
+        // 2. SIGN UP REGISTER SUBMIT
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const robloxUser = document.getElementById('regUser').value.trim();
+            const lowerUsername = robloxUser.toLowerCase();
+            const regPassword = document.getElementById('regPass').value;
+
+            const containsRealName = nameBlacklist.some(realName => lowerUsername.includes(realName));
+            if (containsRealName) {
+                showError("Security Warning: For safety, don't use your real name in your account username!");
+                return;
+            }
+
+            const alreadyExists = simulatedDatabase.some(account => account.username.toLowerCase() === lowerUsername);
+            if (alreadyExists) {
+                showError("This username is already registered! Go to the Login tab instead.");
+                return;
+            }
+
+            const hasLetters = /[a-zA-Z]/.test(regPassword);
+            const hasNumbers = /\d/.test(regPassword);
+            if (regPassword.length < 6 || !hasLetters || !hasNumbers) {
+                showError("Invalid Password layout! Create a realistic secure password containing both letters and numbers (min. 6 characters).");
+                return;
+            }
+
+            const newAccount = { username: robloxUser, password: regPassword, email2FA: false };
+            simulatedDatabase.push(newAccount);
+            applyUserLoginState(newAccount);
+            
+            authModal.classList.remove('active');
+            registerForm.reset();
+            if(registerPrivacy) registerPrivacy.trueValue = "";
+            clearError();
+        });
+    </script>
+</body>
+</html>
